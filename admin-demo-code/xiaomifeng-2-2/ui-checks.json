@@ -159,22 +159,25 @@
     "name": "设备筛选",
     "steps": [
       {
-        "action": "click",
-        "selector": "[aria-label=\"设备类型筛选\"]"
+        "action": "visible",
+        "selector": ".airport-group",
+        "checkpoint": true,
+        "index": 0
       },
       {
         "action": "click",
-        "selector": ".ant-select-item-option[title=\"独立无人机\"]"
-      },
-      {
-        "action": "count",
-        "selector": ".ops-device-tile",
-        "value": 1,
-        "checkpoint": true
+        "selector": ".airport-group-actions button",
+        "index": 0
       },
       {
         "action": "visible",
-        "selector": ".ops-device-tile"
+        "selector": ".dashboard-detail",
+        "checkpoint": true
+      },
+      {
+        "action": "text",
+        "selector": ".dashboard-detail",
+        "value": "实时画面"
       }
     ]
   },
@@ -266,6 +269,81 @@
         "action": "visible",
         "selector": ".ops-alert-detail-drawer .ops-alert-timeline-item",
         "index": 0
+      }
+    ]
+  },
+  {
+    "page": "dashboard",
+    "name": "告警数量与筛选跳转",
+    "steps": [
+      {
+        "action": "click",
+        "selector": ".dashboard-stats button",
+        "index": 0
+      },
+      {
+        "action": "visible",
+        "selector": ".dashboard-alert-list",
+        "checkpoint": true
+      },
+      {
+        "action": "click",
+        "role": "button",
+        "name": "前往告警中心"
+      },
+      {
+        "action": "visible",
+        "selector": ".ops-alert-center-page",
+        "checkpoint": true
+      },
+      {
+        "action": "text",
+        "selector": ".ops-alert-tabs .active",
+        "value": "待处理"
+      },
+      {
+        "action": "click",
+        "role": "button",
+        "name": "返回运维工作台"
+      },
+      {
+        "action": "visible",
+        "selector": ".dashboard-stats"
+      }
+    ]
+  },
+  {
+    "page": "dashboard",
+    "name": "设备未关闭告警",
+    "steps": [
+      {
+        "action": "click",
+        "selector": ".dashboard-device-actions button:nth-child(2)",
+        "index": 1
+      },
+      {
+        "action": "visible",
+        "selector": ".dashboard-alert-list",
+        "checkpoint": true
+      },
+      {
+        "action": "click",
+        "role": "button",
+        "name": "前往告警中心"
+      },
+      {
+        "action": "visible",
+        "selector": ".ops-alert-center-page",
+        "checkpoint": true
+      },
+      {
+        "action": "text",
+        "selector": ".ops-alert-tabs .active",
+        "value": "未关闭"
+      },
+      {
+        "action": "visible",
+        "selector": ".ops-alert-scope-tag"
       }
     ]
   }

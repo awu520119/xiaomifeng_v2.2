@@ -1334,6 +1334,16 @@ html[data-prototype-viewer] .ant-modal-mask,
 html[data-prototype-viewer] .mini-sheet-overlay,
 html[data-prototype-viewer] .mini-confirm-overlay,
 html[data-prototype-viewer] .mini-scan-overlay { background: rgba(0, 0, 0, 0.6) !important; opacity: 1 !important; }
+/* The viewer presents dialogs as standalone review pages: keep the background
+   neutral while the native Ant Design mask handles dimming and dismissal. */
+html[data-prototype-viewer] body:has(.ant-drawer-open, .ant-modal-root .ant-modal-mask)::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: #fff;
+  pointer-events: none;
+}
 
 /* 发券中心视觉尺度统一：保留现有信息与操作，收敛手机工作区的排版节奏。 */
 .issuer-app-frame { padding: 16px 16px 32px; }

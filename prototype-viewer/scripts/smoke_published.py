@@ -23,7 +23,13 @@ def main() -> int:
         print(browser_help(), file=sys.stderr)
         return 1
 
-    pages = [page for group in fragment["tree"] for page in group.get("children", [])]
+    def collect_pages(nodes):
+        for node in nodes:
+            if node.get("htmlPath"):
+                yield node
+            yield from collect_pages(node.get("children", []))
+
+    pages = list(collect_pages(fragment["tree"]))
     try:
         with sync_playwright() as playwright:
             browser = launch_browser(playwright)

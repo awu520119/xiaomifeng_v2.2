@@ -1,39 +1,19 @@
+import { Button, Descriptions, Empty } from 'antd';
 import { CameraOutlined, VideoCameraOutlined } from '@ant-design/icons';
-import { Descriptions, Empty, Tag } from 'antd';
 import type { OpsDevice } from '../features/operations/types';
+import { workbenchDevices } from '../mock/workbench';
 
-type Metric = [string, string];
-const Metrics = ({ items }: { items: Metric[] }) => <div className="ops-device-metrics">{items.map(([label, value]) => <div className="ops-device-metric" key={label}><span>{label}</span><strong>{value || '—'}</strong></div>)}</div>;
-const Video = ({ airport }: { airport?: boolean }) => <div className="ops-device-video"><div className="ops-device-video-title">{airport ? <CameraOutlined /> : <VideoCameraOutlined />} {airport ? '机场画面' : '无人机画面'}</div><div className="ops-device-video-empty">暂无画面</div></div>;
+type Props = { device: OpsDevice; devices: OpsDevice[]; state: (device: OpsDevice) => string; requested: string[]; loading: string[]; request: (id: string) => void; imageFor: (id: string) => string; preview: (device: OpsDevice) => void };
+const missing = '—';
+const items = (pairs: Array<[string, React.ReactNode]>) => pairs.map(([label, children], index) => ({ key: `${label}-${index}`, label, children: children || missing }));
+const metrics = (pairs: Array<[string, React.ReactNode]>) => <div className="device-detail-metrics">{pairs.map(([label,value])=><div key={label}><span>{label}</span><strong>{value || missing}</strong></div>)}</div>;
 
-function DroneInfo({ device }: { device: OpsDevice }) {
-  return <section><h3>无人机信息</h3><Descriptions column={{ xs: 1, sm: 2 }} size="small" colon={false} items={[
-    { key: 'name', label: '无人机名称', children: device.name }, { key: 'sn', label: '无人机编号', children: device.code },
-    { key: 'model', label: '无人机型号', children: '—' }, { key: 'firmware', label: '固件版本', children: '—' },
-    { key: 'battery', label: '可起飞电量', children: '—' }, { key: 'report', label: '上报时间', children: device.lastReport || '—' },
-    { key: 'connection', label: '连接状态', children: device.connection }, { key: 'health', label: '健康状态', children: device.health },
-    ...(device.fault ? [{ key: 'fault', label: '故障信息', children: device.fault, span: 2 }] : []),
-  ]} /><Metrics items={['飞行时长', '飞行架次', '电量', '容量信息', '开关状态', '经度', '纬度', '高度'].map(label => [label, '—'])} /></section>;
-}
-
-export function WorkbenchDeviceDetail({ device, drones }: { device: OpsDevice; drones: OpsDevice[] }) {
-  const airport = device.type === '机场';
-  const weather = device.weather;
-  return <div className="ops-alert-detail ops-device-detail">
-    <section><h3>实时画面</h3><div className={`ops-device-videos${airport ? '' : ' is-single'}`}><Video />{airport && <Video airport />}</div></section>
-    {airport ? <><section><h3>机场信息</h3><Descriptions column={{ xs: 1, sm: 2 }} size="small" colon={false} items={[
-      { key: 'name', label: '机场名称', children: device.name }, { key: 'sn', label: '机场编号', children: device.code },
-      { key: 'model', label: '机场型号', children: '—' }, { key: 'firmware', label: '固件版本号', children: '—' },
-      { key: 'location', label: '所属拍摄点', children: device.scenic }, { key: 'position', label: '位置信息', children: '—' },
-      { key: 'coordinates', label: '经纬度', children: '—' }, { key: 'altitude', label: '高度', children: '—' },
-      { key: 'report', label: '上报时间', children: device.lastReport || '—' }, { key: 'notification', label: '告警通知', children: '—' },
-      { key: 'connection', label: '连接状态', children: <Tag color={device.connection === '在线' ? 'success' : 'error'}>{device.connection}</Tag> },
-      { key: 'health', label: '健康状态', children: <Tag color={device.health === '正常' ? 'success' : 'error'}>{device.health}</Tag> },
-      ...(device.fault ? [{ key: 'fault', label: '故障信息', children: device.fault, span: 2 }] : []),
-    ]} /><Metrics items={[
-      ['累计时长', '—'], ['作业架次', '—'], ['网络', '—'], ['电量', '—'], ['风速', weather?.wind || '—'],
-      ['降雨量', weather?.rain || '—'], ['是否在舱', '—'], ['舱内温度', '—'], ['舱内湿度', '—'], ['舱外温度', weather?.temperature || '—'],
-      ['蓄电池电压', '—'], ['蓄电池温度', '—'], ['RTK档位', '—'], ['搜星状态', '—'], ['搜星数量', '—'], ['容量信息', '—'],
-    ]} /></section>{drones.length ? drones.map(drone => <DroneInfo key={drone.id} device={drone} />) : <section><h3>无人机信息</h3><Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="暂无关联无人机" /></section>}<section><h3>关联盒子信息</h3><Descriptions column={{ xs: 1, sm: 2 }} size="small" colon={false} items={[{ key: 'box', label: '绑定盒子', children: '—' }, { key: 'account', label: '所属账号', children: '—' }, { key: 'software', label: 'PSDK软件包', children: '—', span: 2 }]} /></section></> : <DroneInfo device={device} />}
-  </div>;
+export default function WorkbenchDeviceDetail({ device, devices, state, requested, loading, request, imageFor, preview }: Props) {
+  const related = device.type === '机场' ? devices.filter(d=>d.type==='无人机' && d.airportId===device.id) : [];
+  const airport = device.type==='机场' ? device : devices.find(d=>d.id===device.airportId);
+  const weather = airport?.weather && !airport.weather.unavailable ? airport.weather : undefined;
+  const airportSection = (item: OpsDevice) => <section className="dashboard-detail-section"><h3>机场信息</h3><Descriptions column={{xs:1,sm:2}} items={items([['机场名称',item.name],['机场 SN',workbenchDevices[item.id]?.sn],['机场型号',missing],['固件版本号',missing],['位置',item.scenic],['经纬度',missing],['高度',missing],['上报时间',item.lastReport]])}/>{metrics([['累计时长',missing],['作业架次',missing],['网络',missing],['电量',missing],['风速',weather?.wind],['降雨量',weather?.rain],['是否在舱',missing],['舱内温度',missing],['舱内湿度',missing],['舱外温度',weather?.temperature],['蓄电池电压',missing],['蓄电池温度',missing],['RTK 档位',missing],['搜星状态',missing],['搜星数量',missing],['容量信息',missing]])}</section>;
+  const droneSection = (item: OpsDevice) => <section className="dashboard-detail-section" key={item.id}><h3>无人机信息</h3><Descriptions column={{xs:1,sm:2}} items={items([['无人机名称',item.name],['设备 SN',workbenchDevices[item.id]?.sn],['设备型号',missing],['固件版本',missing],['运行状态',state(item)],['连接状态',item.connection],['上报时间',item.lastReport]])}/>{metrics([['作业状态',state(item)],['实时电量',missing],['RTK 状态',missing],['电池循环次数',missing],['飞行次数',missing],['风速',missing],['相对起飞点高度',missing],['经度',missing],['纬度',missing],['高度',missing],['容量信息',missing]])}</section>;
+  const cameraCard = (label:string, target?:OpsDevice) => <div className="device-detail-camera" key={label}><div className="device-detail-camera-title"><span>{label==='机场画面'?<CameraOutlined/>:<VideoCameraOutlined/>} {label}</span>{target && target.type === '机场' && target.connection !== '离线' && <Button type="text" size="small" onClick={()=>request(target.id)}>{requested.includes(target.id) ? '关闭画面' : '开启画面'}</Button>}</div><div className="device-detail-camera-body">{!target ? <span>暂无关联设备</span> : target.connection==='离线' ? <span>设备离线，暂无法获取画面</span> : loading.includes(target.id) ? <span>正在获取画面…</span> : !requested.includes(target.id) ? target.type === '机场' ? <Button onClick={()=>request(target.id)}>开启画面</Button> : state(target) === '作业中' ? <Button onClick={()=>request(target.id)}>查看画面</Button> : <span>起飞后自动开启画面</span> : workbenchDevices[target.id]?.hasImage ? <button className="device-detail-camera-image" onClick={()=>preview(target)} aria-label={`放大${label}`}><img src={imageFor(target.id)} alt=""/><span>示例画面，点击放大</span></button> : <span>暂无画面</span>}</div></div>;
+  return <div className="dashboard-detail device-detail">{device.type==='机场' ? <><section className="dashboard-detail-section"><h3>实时画面</h3><div className="device-detail-cameras">{cameraCard('无人机画面',related[0])}{cameraCard('机场画面',device)}</div>{related.length>1 && <p>无人机画面展示首台关联设备。</p>}</section>{airportSection(device)}{related.length ? related.map(droneSection) : <section className="dashboard-detail-section"><h3>无人机信息</h3><Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="暂无关联无人机"/></section>}</> : <>{droneSection(device)}<section className="dashboard-detail-section"><h3>大疆喊话器</h3><Descriptions column={{xs:1,sm:2}} items={items([['喊话器 SN',missing],['喊话器固件号',missing]])}/></section>{airport ? airportSection(airport) : <section className="dashboard-detail-section"><h3>机场信息</h3><Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="暂无关联机场"/></section>}</>}<section className="dashboard-detail-section"><h3>关联盒子信息</h3><Descriptions column={{xs:1,sm:2}} items={items([['绑定盒子',missing],['所属账号',missing],['授权到期时间',missing],['PSDK 软件包',missing]])}/></section></div>;
 }

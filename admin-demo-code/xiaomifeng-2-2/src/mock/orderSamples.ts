@@ -51,8 +51,8 @@ export function withOrderSamples(store: CouponStore): CouponStore {
     ticketSnapshot: {
       scenicName: '云湖景区',
       points: [
-        { name: '烟雨画桥', route: '画桥穿越航线', effect: '桥面穿越', status: '已完成', completedAt: '2026-11-01 10:32:18', taskId: 'FT-20261101-001', taskIds: ['FT-20261101-000', 'FT-20261101-001'] },
-        { name: '云顶观景台', route: '观景台拉升航线', effect: '观景台拉升', status: '待拍摄', taskId: '—' },
+        { themeName: '烟雨画桥旅拍套餐', name: '烟雨画桥', route: '画桥穿越航线', effect: '桥面穿越', status: '已完成', completedAt: '2026-11-01 10:32:18', taskId: 'FT-20261101-001', taskIds: ['FT-20261101-000', 'FT-20261101-001'] },
+        { themeName: '云顶观景台旅拍套餐', name: '云顶观景台', route: '观景台拉升航线', effect: '观景台拉升', status: '待拍摄', taskId: '—' },
       ],
       delivery: ['智能精剪', '精选照片集', '高光照片'], orientations: ['横屏', '竖屏'],
       templatesByCompletedPoints: { '1': '云上环绕模板', '2': '电影感拉升模板' },
@@ -66,8 +66,8 @@ export function withOrderSamples(store: CouponStore): CouponStore {
     ticketSnapshot: {
       scenicName: '云湖景区',
       points: [
-        { name: '烟雨画桥', route: '画桥穿越航线', effect: '桥面穿越', status: '已完成', completedAt: '2026-10-24 14:18:22', taskId: 'FT-20261024-017' },
-        { name: '云顶观景台', route: '观景台拉升航线', effect: '观景台拉升', status: '已完成', completedAt: '2026-10-24 15:06:41', taskId: 'FT-20261024-021' },
+        { themeName: '烟雨画桥旅拍套餐', name: '烟雨画桥', route: '画桥穿越航线', effect: '桥面穿越', status: '已完成', completedAt: '2026-10-24 14:18:22', taskId: 'FT-20261024-017' },
+        { themeName: '云顶观景台旅拍套餐', name: '云顶观景台', route: '观景台拉升航线', effect: '观景台拉升', status: '已完成', completedAt: '2026-10-24 15:06:41', taskId: 'FT-20261024-021' },
       ],
       delivery: ['智能精剪', '精选照片集', '高光照片'], orientations: ['横屏', '竖屏'],
       templatesByCompletedPoints: { '1': '云上环绕模板', '2': '电影感拉升模板' },
@@ -82,8 +82,8 @@ export function withOrderSamples(store: CouponStore): CouponStore {
     ticketSnapshot: {
       scenicName: '云湖景区',
       points: [
-        { name: '烟雨画桥', route: '画桥穿越航线', effect: '桥面穿越', status: '待拍摄' },
-        { name: '云顶观景台', route: '观景台拉升航线', effect: '观景台拉升', status: '待拍摄' },
+        { themeName: '烟雨画桥旅拍套餐', name: '烟雨画桥', route: '画桥穿越航线', effect: '桥面穿越', status: '待拍摄' },
+        { themeName: '云顶观景台旅拍套餐', name: '云顶观景台', route: '观景台拉升航线', effect: '观景台拉升', status: '待拍摄' },
       ],
       delivery: ['智能精剪', '精选照片集', '高光照片'], orientations: ['横屏', '竖屏'],
       templatesByCompletedPoints: { '1': '云上环绕模板', '2': '电影感拉升模板' },

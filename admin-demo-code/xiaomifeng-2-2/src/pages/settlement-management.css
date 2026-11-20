@@ -1,0 +1,76 @@
+.settlement-admin-page { height: calc(100dvh - var(--admin-header-height, 58px) - 20px); min-height: 0; }
+.settlement-filter-card { flex: none; }
+.settlement-filter-card > .ant-card-body { padding: 12px 20px; }
+.settlement-filter-grid { flex-wrap: wrap; gap: 10px; }
+.settlement-list-card .ant-card-body { min-height: 0; flex: 1; display: flex; flex-direction: column; padding: 12px 18px 20px; }
+.settlement-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; margin-bottom: 8px; border-bottom: 1px solid #edf0f3; }
+.settlement-tabs { flex: 1; min-width: 0; }
+.settlement-tabs .ant-tabs-top > .ant-tabs-nav { margin-bottom: 0; }
+.settlement-tabs .ant-tabs-nav::before { border-bottom: 0; }
+.settlement-perspective-bar { display: flex; align-items: center; gap: 8px; padding-right: 2px; }
+.toolbar-label { color: #303338; font-size: 13px; }
+.settlement-table .ant-table-thead > tr > th { height: 48px; background: #fafbfc; color: #626c78; font-size: 12px; font-weight: 400; white-space: nowrap; }
+.settlement-table .ant-table-tbody > tr > td { padding: 13px 12px; font-size: 12px; font-weight: 400; white-space: nowrap; }
+.settlement-table .ant-table-tbody > tr > td .cell-title, .settlement-table .ant-table-tbody > tr > td .money-text { font-weight: 400; }
+.settlement-amount-cell { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+.amount-breakdown { color: #8f9499; font-size: 11px; line-height: 16px; white-space: nowrap; }
+.settle-tag { margin-inline-end: 0; }
+.amount-line { display: inline-flex; align-items: center; gap: 6px; }
+.split-anomaly-icon { color: #ff4d4f; font-size: 15px; cursor: pointer; }
+.split-anomaly-icon:hover { color: #d9363e; }
+.settlement-detail-page { gap: 12px; }
+.detail-top { padding: 0 20px 20px; }
+.detail-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 52px; }
+.detail-breadcrumb .ant-btn { margin-left: -8px; padding-left: 4px; }
+.detail-sep { color: #c0c4cc; }
+.detail-page-title { color: #303338; font-size: 16px; font-weight: 600; }
+.detail-meta { color: #8f9499; font-size: 12px; }
+.bill-hero { position: relative; overflow: hidden; padding: 13px 16px 17px; border-radius: 8px; background: linear-gradient(118deg,#2f8af1 0%,#2776ed 55%,#2f63df 100%); color: #fff; }
+.bill-hero::after { position: absolute; top: -70px; right: 8%; width: 260px; height: 220px; border-radius: 50%; background: rgba(255,255,255,.08); content: ''; transform: rotate(28deg); }
+.bill-hero-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; }
+.bill-period { font-size: 20px; font-weight: 600; line-height: 26px; }
+.bill-period-heading { display: flex; align-items: center; gap: 8px; }
+.bill-cycle-tag { margin-inline-end: 0; border: 0; font-size: 12px; }
+.bill-period-range-line { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; margin-top: 11px; padding: 6px 10px; border-radius: 4px; background: rgba(255,255,255,.12); font-size: 12px; line-height: 18px; }
+.bill-period-range-label { color: rgba(255,255,255,.68); font-size: 12px; line-height: 18px; }
+.bill-period-range-value { color: rgba(255,255,255,.94); font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; }
+.bill-hero .bill-pill { border: 0; background: rgba(255,255,255,.95); }
+.bill-pill { margin-inline-end: 0; border-radius: 4px; font-size: 13px; font-weight: 600; }
+.bill-summary-layout { display: grid; grid-template-columns: 164px minmax(0,1fr); align-items: stretch; gap: 20px; margin-top: 15px; }
+.bill-scope-filter { display: flex; flex-direction: column; justify-content: center; gap: 6px; padding-right: 20px; border-right: 1px solid rgba(255,255,255,.35); }
+.bill-scope-filter .ant-select { width: 144px; }
+.bill-summary-metrics { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); align-items: center; gap: 0; margin-top: 15px; }
+.bill-summary-layout .bill-summary-metrics { margin-top: 0; }
+.metric-item { display: inline-flex; flex-direction: column; gap: 2px; min-width: 0; }
+.metric-label { color: rgba(255,255,255,.78); font-size: 12px; line-height: 16px; }
+.metric-value { color: #fff; font-size: 16px; font-weight: 600; line-height: 22px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.metric-value.primary { color: #fff; }
+.metric-value.premium { color: #ffe58f; }
+.metric-divider { display: none; }
+.bill-hero .ant-select { color: #303338; }
+.detail-table-card { padding: 0 16px 12px; }
+.bill-detail-table .ant-table-thead > tr > th { height: 48px; background: #fafbfc; color: #626c78; font-size: 12px; font-weight: 400; white-space: nowrap; }
+.bill-detail-table .ant-table-tbody > tr > td { height: 52px; padding-top: 8px; padding-bottom: 8px; font-size: 12px; font-weight: 400; }
+.bill-detail-table .ant-table-tbody > tr > td .money-text { font-weight: 400; }
+.rule-detail-cell { display: flex; flex-direction: column; gap: 1px; }
+.premium-detail { color: #d48806; font-size: 11px; line-height: 16px; white-space: nowrap; }
+.split-status-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.split-failure-reason { max-width: 200px; overflow: hidden; color: #8f9499; font-size: 11px; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; }
+.split-retry-button { height: 22px; padding: 0; }
+.detail-empty { padding: 40px 20px; color: #8f9499; text-align: center; }
+.apply-summary-row { display: flex; gap: 56px; margin-bottom: 8px; }
+.apply-summary-item { display: flex; flex-direction: column; gap: 4px; }
+.summary-value { color: #303338; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.apply-label { margin: 18px 0 10px; color: #303338; }
+.invoice-files { margin-top: 4px; }
+.invoice-file-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 2px; border-bottom: 1px dashed rgba(0,0,0,.06); }
+.invoice-file-row:last-child { border-bottom: 0; }
+.file-name { overflow: hidden; color: #303338; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.file-meta { color: #8f9499; font-size: 12px; white-space: nowrap; }
+.upload-files .invoice-file-row a { flex: 0 0 auto; margin-left: 8px; }
+.upload-files { max-width: 420px; }
+.upload-error { display: block; margin-top: 8px; color: #ff4d4f; }
+.field-sub, .cell-sub, .invoice-empty { color: #8f9499; font-size: 12px; }
+.required-mark { color: #ff4d4f; }
+@media (max-width: 1180px) { .bill-summary-layout { grid-template-columns: 1fr; } .bill-scope-filter { padding: 0 0 12px; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.35); } }
+@media (max-width: 760px) { .settlement-admin-page { height: auto; } .settlement-head { align-items: flex-start; flex-direction: column; padding-bottom: 8px; } }

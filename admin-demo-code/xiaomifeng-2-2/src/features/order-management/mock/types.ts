@@ -48,13 +48,14 @@ export interface Order {
   couponKind?: string;
   couponDiscountAmount?: number;
   couponSerialNo?: string;
-  shootInfo?: { themeName?: string; scenicName?: string; shootPoint?: string; route?: string; clipTemplate?: string; motionDesc?: string; peopleCount?: string; flightTaskId?: string; flightTaskIds?: string[]; droneSn?: string };
-  ticketPoints?: Array<{ name: string; route: string; effect: string; status: string; completedAt?: string; taskId?: string; taskIds?: string[] }>;
+  shootInfo?: { themeIntro?: string; themeName?: string; scenicName?: string; shootPoint?: string; route?: string; clipTemplate?: string; motionDesc?: string; peopleCount?: string; flightTaskId?: string; flightTaskIds?: string[]; droneSn?: string };
+  ticketPoints?: Array<{ themeName?: string; delivery?: string[]; clipTemplate?: string; photoCount?: number; rawCount?: number; rawDurationSeconds?: number; mediaAvailable?: boolean; name: string; route: string; effect: string; status: string; completedAt?: string; taskId?: string; taskIds?: string[] }>;
   ticketDelivery?: string[];
   ticketOrientations?: string[];
   ticketMediaCounts?: { smartHorizontal?: number; smartVertical?: number; photos?: number; rawVideos?: number };
   ticketMediaVersions?: TicketMediaVersion[];
   ticketTemplate?: string;
+  ticketCombinedMediaAvailable?: boolean;
   flowLogs?: Array<{ time: string; title: string }>;
   businessDate: string;
   createdAt: string;

@@ -1,0 +1,80 @@
+/* 套票详情专用层级与布局，统一在此维护。 */
+.suite-detail-screen { --suite-ink:#26303d; --suite-muted:#74808e; --suite-accent:#df7211; --suite-soft:#fff2e5; }
+.suite-detail-screen .scenic-cover { height:168px; }
+.suite-detail-screen .scenic-detail { padding:22px 20px 28px; border-radius:20px 20px 0 0; }
+.suite-detail-screen .scenic-theme-head h1 { font-size:23px; line-height:1.4; letter-spacing:.01em; color:var(--suite-ink); }
+.suite-detail-screen .suite-intro { margin:10px 0 0; font-size:14px; line-height:1.65!important; color:#697584!important; }
+.suite-detail-screen .scenic-suite-delivery { margin-top:28px!important; }
+.suite-detail-screen .scenic-suite-heading h3,
+.suite-detail-screen .suite-purchase-notice h3 { display:flex; align-items:center; gap:9px; margin:0!important; font-size:17px!important; line-height:26px; font-weight:600!important; color:var(--suite-ink); }
+.suite-detail-screen .scenic-suite-heading h3 .anticon,
+.suite-detail-screen .suite-purchase-notice h3 .anticon { display:grid; place-items:center; width:28px; height:28px; margin:0; border-radius:9px; background:var(--suite-soft); color:var(--suite-accent); font-size:15px; }
+.suite-detail-screen .suite-total-first { margin:0 0 30px; padding:0; border:0; }
+.suite-detail-screen .suite-total-first+.scenic-suite-heading { margin-top:0; }
+.suite-detail-screen .suite-samples { display:flex; align-items:stretch; gap:10px; }
+.suite-detail-screen .suite-samples .suite-sample-tile { height:158px; margin-top:14px; min-width:0; flex:1; border-radius:11px; background:#25302f; }
+.suite-detail-screen .suite-samples .suite-sample-portrait { flex:0 0 89px; }
+.suite-detail-screen .suite-samples .suite-sample-tile img,
+.suite-detail-screen .suite-samples .suite-sample-tile video { object-fit:contain; }
+.suite-detail-screen .suite-sample-tile span { font-size:30px; }
+.suite-detail-screen .suite-sample-tile small { left:8px; bottom:8px; padding:4px 6px; border-radius:5px; background:#182322ba; font-size:11px; line-height:16px; }
+.suite-detail-screen .scenic-route-summary { margin:16px 0 8px; padding:15px 0; background:#f7f8fa; border-radius:12px; }
+.suite-detail-screen .scenic-route-summary b { font-size:20px; line-height:26px; color:var(--suite-ink); }
+.suite-detail-screen .scenic-route-summary small { font-size:11px; margin-left:3px; }
+.suite-detail-screen .scenic-route-summary span { font-size:12px; margin-top:4px; color:var(--suite-muted); }
+.suite-detail-screen .scenic-suite-cards { gap:0; padding:0; }
+.suite-detail-screen .scenic-suite-card { border:0; border-radius:0; box-shadow:none; }
+.suite-detail-screen .scenic-suite-card+.scenic-suite-card { margin-top:8px; border-top:1px solid #eef1f4; }
+.suite-detail-screen .scenic-suite-card-body { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:8px; padding:22px 0; }
+.suite-detail-screen .suite-package-heading { grid-column:1; grid-row:1; align-items:center; gap:8px; min-width:0; margin:0; }
+.suite-detail-screen .suite-package-heading>span { width:28px; height:28px; flex:none; border-radius:9px; background:var(--suite-soft); color:var(--suite-accent); font-size:12px; }
+.suite-detail-screen .suite-package-heading>div { min-width:0; }
+.suite-detail-screen .suite-package-heading strong { font-size:16px; line-height:24px; color:var(--suite-ink); overflow-wrap:anywhere; }
+.suite-detail-screen .scenic-route-actions { grid-column:2; grid-row:1; margin:0; align-self:center; gap:2px; }
+.suite-detail-screen .scenic-route-actions button { display:inline-flex; align-items:center; justify-content:center; gap:4px; min-width:46px; min-height:44px; padding:0 3px; background:none; color:#507795; font-size:12px; }
+.suite-detail-screen .scenic-route-actions .anticon { font-size:14px; }
+.suite-detail-screen .suite-package-name { grid-column:1 / -1; justify-self:start; margin:6px 0 0 36px; padding:4px 8px; border-radius:6px; background:var(--suite-soft); color:var(--suite-accent); font-size:12px; line-height:19px; font-weight:500; overflow-wrap:anywhere; }
+.suite-detail-screen .scenic-route-meta { grid-column:1 / -1; margin:12px 0 0 36px; gap:5px 12px; color:var(--suite-muted); font-size:12px; line-height:20px; }
+.suite-detail-screen .suite-point-notice { grid-column:1 / -1; margin:6px 0 0 36px!important; font-size:12px; }
+.suite-detail-screen .suite-delivery-details { grid-column:1 / -1; min-width:0; margin:16px 0 0; }
+.suite-detail-screen .suite-delivery-details>summary { min-height:42px; font-size:14px; color:#44505e; font-weight:500; border-top:1px solid #f0f2f4; }
+.suite-detail-screen .suite-delivery-details>summary:after { color:#87919d; font-weight:400; font-size:12px; }
+.suite-detail-screen .suite-delivery-summary { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:6px; }
+.suite-detail-screen .suite-delivery-summary>span { display:flex; align-items:center; gap:6px; min-width:0; padding:9px 10px; background:#f7f8fa; border-radius:8px; color:#586574; font-size:12px; line-height:19px; }
+.suite-detail-screen .suite-delivery-summary>span>.anticon { color:#a07852; flex:none; font-size:14px; margin:0; }
+.suite-detail-screen .suite-delivery-group { margin-top:18px; }
+.suite-detail-screen .suite-delivery-title strong { font-size:13px; color:#586574; font-weight:500; }
+.suite-detail-screen .suite-delivery-title small { color:var(--suite-muted); font-size:12px; }
+.suite-detail-screen .suite-sample-empty { margin-top:12px; padding:14px; border-radius:9px; color:#84909d; background:#f7f8fa; font-size:12px; }
+.suite-detail-screen .suite-purchase-notice { margin:8px -20px 0; padding:24px 20px 0; border-top:8px solid #f7f8fa; }
+.suite-detail-screen .suite-order-steps { margin:22px 0 2px; }
+.suite-detail-screen .suite-order-step { gap:9px; }
+.suite-detail-screen .suite-order-step>span:first-child { width:42px; height:42px; background:var(--suite-soft); color:var(--suite-accent); font-size:19px; }
+.suite-detail-screen .suite-order-step small { font-size:12px; color:#667381; line-height:20px; }
+.suite-detail-screen .suite-order-arrow { color:#d9c5ae; }
+.suite-detail-screen .scenic-bottom { padding:12px 20px max(14px,env(safe-area-inset-bottom)); gap:16px; border-top:1px solid #edf0f3; box-shadow:0 -4px 18px #26303d05; }
+.suite-detail-screen .scenic-bottom-price>b { font-size:21px; line-height:26px; }
+.suite-detail-screen .scenic-estimate { margin-top:5px; gap:5px; }
+.suite-detail-screen .scenic-estimate b { color:var(--suite-accent); font-size:12px; }
+.suite-detail-screen .scenic-bottom button { min-height:48px; border-radius:24px; font-size:15px; font-weight:600; }
+@media(max-width:360px) {
+ .suite-detail-screen .scenic-detail { padding-inline:16px; }
+ .suite-detail-screen .suite-package-heading strong { font-size:15px; }
+ .suite-detail-screen .scenic-route-actions button { min-width:42px; }
+ .suite-detail-screen .suite-samples .suite-sample-tile { height:140px; }
+ .suite-detail-screen .suite-samples .suite-sample-portrait { flex-basis:79px; }
+ .suite-detail-screen .suite-purchase-notice { margin-inline:-16px; padding-inline:16px; }
+ .suite-detail-screen .scenic-bottom { padding-inline:16px; gap:12px; }
+}
+
+/* 加强总成片、路线节点及交付内容的阅读层级。 */
+.suite-detail-screen .suite-total-first { margin-bottom:34px; }
+.suite-detail-screen .scenic-route-summary { background:#f6f7f9; margin-bottom:12px; }
+.suite-detail-screen .scenic-suite-card-body { padding-top:24px; padding-bottom:26px; }
+.suite-detail-screen .suite-package-heading strong { font-weight:600; }
+.suite-detail-screen .suite-package-name { background:#fff4e8; font-weight:600; }
+.suite-detail-screen .suite-delivery-details { margin-top:18px; }
+.suite-detail-screen .suite-delivery-details>summary { font-weight:600; color:#303b48; }
+.suite-detail-screen .suite-delivery-summary>span { background:#f6f7f9; color:#4f5b69; }
+.suite-detail-screen .suite-delivery-title strong { font-size:14px; font-weight:600; color:#3a4654; }
+.suite-detail-screen .suite-sample-tile:focus-visible,.suite-detail-screen .suite-delivery-details>summary:focus-visible { outline:2px solid #d97818; outline-offset:3px; border-radius:6px; }

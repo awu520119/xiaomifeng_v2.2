@@ -57,6 +57,17 @@ export function readConfig(root, { requireViewer = true } = {}) {
       fail('groups 中存在非法或重复项');
     groups.add(group.id);
   }
+  const groupMap = new Map(config.groups.map((group) => [group.id, group]));
+  for (const group of config.groups) {
+    const visited = new Set([group.id]);
+    let parent = group.parent;
+    while (parent !== undefined) {
+      if (typeof parent !== 'string' || !groupMap.has(parent) || visited.has(parent))
+        fail(`分组 ${group.id} 的 parent 无效或存在循环`);
+      visited.add(parent);
+      parent = groupMap.get(parent).parent;
+    }
+  }
   const pages = new Set();
   for (const page of config.pages) {
     if (!safeId.test(page?.id || '') || pages.has(page.id) || groups.has(page.id))
@@ -88,12 +99,18 @@ export function readConfig(root, { requireViewer = true } = {}) {
 }
 
 export function fragment(config) {
-  const groups = config.groups.map((group) => ({
+  const groups = config.groups.map(({ parent: _parent, ...group }) => ({
     ...group,
     id: `${config.sourceId}--${group.id}`,
     children: [],
   }));
   const byId = new Map(config.groups.map((group, index) => [group.id, groups[index]]));
+  const roots = [];
+  for (const group of config.groups) {
+    const node = byId.get(group.id);
+    if (group.parent) byId.get(group.parent).children.push(node);
+    else roots.push(node);
+  }
   for (const page of config.pages) {
     const id = `${config.sourceId}--${page.id}`;
     byId.get(page.parent).children.push({
@@ -108,7 +125,7 @@ export function fragment(config) {
       children: [],
     });
   }
-  return { sourceId: config.sourceId, tree: groups };
+  return { sourceId: config.sourceId, tree: roots };
 }
 
 // Review filenames use the same stable IDs as the manifest.

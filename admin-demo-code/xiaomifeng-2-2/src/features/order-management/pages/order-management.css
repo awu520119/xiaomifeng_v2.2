@@ -758,6 +758,8 @@
   margin-top: 12px;
 }
 
+.ticket-order-subheading { margin: 18px 0 0; color: #303338; font-size: 14px; font-weight: 500; }
+
 .ticket-media-version-switch {
   display: flex;
   flex-wrap: wrap;
@@ -765,6 +767,18 @@
   gap: 8px;
   margin: 0 0 10px;
 }
+
+.ticket-media-list { display: grid; gap: 8px; margin-bottom: 16px; }
+.ticket-media-entry { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 14px; border: 1px solid #e9ebf0; border-radius: 6px; background: #fff; }
+.ticket-media-entry.is-active { border-color: #adc6ff; background: #f5f8ff; }
+.ticket-media-entry > div { display: grid; gap: 3px; min-width: 0; }
+.ticket-media-entry strong { color: #303338; font-weight: 500; overflow-wrap: anywhere; }
+.ticket-media-entry small, .ticket-media-pending { color: #8f9499; font-size: 12px; }
+.ticket-media-pending, .ticket-media-entry .ant-btn { flex-shrink: 0; }
+.ticket-media-combined { margin-top: 4px; background: #fafbfc; }
+.ticket-media-preview-title { margin: 4px 0 8px; color: #303338; font-weight: 500; }
+.ticket-media-empty { margin: 12px 0 0; color: #8f9499; }
+.ticket-media-video { display: block; width: 100%; max-height: 320px; background: #15191f; border-radius: 4px; object-fit: contain; }
 
 .ticket-media-version-switch > span {
   color: #696c70;

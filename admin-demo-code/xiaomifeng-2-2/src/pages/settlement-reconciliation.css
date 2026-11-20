@@ -1,0 +1,21 @@
+.scenic-reconciliation-page, .scenic-reconciliation-detail { gap: 12px; }
+.scenic-reconciliation-detail { background: #fff; }
+.reconciliation-list-card .ant-card-body { min-height: 0; flex: 1; display: flex; flex-direction: column; padding: 16px 18px 20px; }
+.reconciliation-detail-heading h2, .reconciliation-detail-table-head h3 { margin: 0; color: #303338; font-size: 16px; line-height: 24px; font-weight: 600; }
+.reconciliation-page-head p, .reconciliation-detail-heading p { margin: 4px 0 0; color: #8f9499; font-size: 12px; line-height: 18px; }
+.reconciliation-table .ant-table-thead > tr > th, .reconciliation-detail-table-inner .ant-table-thead > tr > th { height: 48px; background: #fafbfc; color: #626c78; font-size: 12px; font-weight: 400; white-space: nowrap; }
+.reconciliation-table .ant-table-tbody > tr > td, .reconciliation-detail-table-inner .ant-table-tbody > tr > td { padding: 13px 12px; font-size: 12px; font-weight: 400; white-space: nowrap; }
+.reconciliation-table .money-text, .reconciliation-detail-table-inner .money-text { font-variant-numeric: tabular-nums; }
+.reconciliation-detail-top { padding: 0 20px 16px; }
+.reconciliation-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0 16px; border-bottom: 1px solid #edf0f3; }
+.reconciliation-detail-heading > div { min-width: 0; }
+.reconciliation-summary-table .ant-table-thead > tr > th, .reconciliation-point-table .ant-table-thead > tr > th { white-space: nowrap; }
+.reconciliation-summary-table .ant-table-tbody > tr:last-child > td { background: #f6faff; font-weight: 600; }
+.reconciliation-point-table .ant-table-tbody > tr > td { padding: 13px 12px; font-size: 12px; white-space: nowrap; }
+.reconciliation-net { color: #1677ff; font-weight: 600; font-variant-numeric: tabular-nums; }
+.reconciliation-note { display: flex; gap: 24px; margin-top: 12px; padding: 9px 12px; color: #8f9499; font-size: 12px; line-height: 18px; background: #fafafa; }
+.reconciliation-detail-table { padding: 16px 16px 12px; }
+.reconciliation-detail-table-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 4px 14px; }
+.settlement-confirm-modal .ant-modal-content { border-radius: 4px; }
+.settlement-confirm-modal .ant-btn { border-radius: 2px; }
+@media (max-width: 760px) { .reconciliation-page-head, .reconciliation-detail-heading, .reconciliation-detail-table-head { align-items: flex-start; flex-direction: column; gap: 10px; } }

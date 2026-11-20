@@ -124,37 +124,6 @@ html:has(.mini-root), body:has(.mini-root), #root:has(.mini-root) { min-width: 0
 .nfc-screen.has-immersive .nfc-immersive-story { position:absolute; right:20px; bottom:18px; left:20px; z-index:2; color:#ffffffbd; }
 .nfc-immersive-story span { display:none; }
 .nfc-immersive-story p { margin:0; font-size:12px; }
-/* 用户端小程序统一为中性结构稿，品牌与氛围效果留给视觉设计阶段。 */
-.nfc-screen { background:#f5f5f5; color:#303338; --nfc-paper:#f5f5f5; --nfc-ink:#303338; --nfc-gold:#777; }
-.nfc-screen .mini-header { background:#fff; border-color:#e5e5e5; }
-.nfc-screen .mini-content,.nfc-screen .nfc-entry { background:#f5f5f5; }
-.nfc-screen .nfc-entry::before,.nfc-screen .nfc-entry::after,.nfc-screen .nfc-welcome::after { display:none; }
-.nfc-screen .nfc-entry-art { border:1px solid #d5d5d5; border-radius:8px; background:#e9e9e9; color:#777; box-shadow:none; }
-.nfc-screen .nfc-entry-art::before { border-color:#c4c4c4; border-radius:6px; }
-.nfc-screen .nfc-orbit { border:1px solid #c9c9c9; border-radius:50%; background:#fff; color:#666; box-shadow:none; }
-.nfc-screen .mini-eyebrow,.nfc-screen .nfc-collection-tag,.nfc-screen .nfc-welcome>span { color:#696c70; letter-spacing:normal; }
-.nfc-screen .nfc-entry h1,.nfc-screen .nfc-welcome h1,.nfc-screen .nfc-detail-title h1 { color:#303338; font-family:inherit; font-size:22px; font-weight:600; letter-spacing:normal; }
-.nfc-screen .nfc-entry p,.nfc-screen .nfc-welcome p { color:#696c70; }
-.nfc-screen .mini-main-button,.nfc-screen .nfc-open-card { border:1px solid #bfc3c8; border-radius:4px; background:#e8e9eb; color:#303338; box-shadow:none; letter-spacing:normal; }
-.nfc-screen .nfc-welcome { border:1px solid #dedede; border-radius:4px; background:#ececec; color:#303338; }
-.nfc-screen .nfc-welcome h1 { font-size:19px; }
-.nfc-screen .nfc-list-heading { border-color:#ddd; }
-.nfc-screen .nfc-list-heading strong { color:#303338; font-family:inherit; font-size:16px; letter-spacing:normal; }
-.nfc-screen .nfc-deck::before,.nfc-screen .nfc-deck::after { border-color:#ddd; border-radius:4px; background:#e8e8e8; box-shadow:none; }
-.nfc-screen .nfc-memory-card { border:1px solid #ccc; border-radius:4px; background:#fff; color:#303338; box-shadow:none; transform:none; animation:none; }
-.nfc-screen .nfc-memory-image { border-radius:2px; background:#dedede !important; color:#676b70; }
-.nfc-screen .nfc-memory-image::after { background:#00000016; }
-.nfc-screen .nfc-memory-image i { border:1px solid #aaa; border-radius:50%; background:#ffffffb8; color:#666; backdrop-filter:none; }
-.nfc-screen .nfc-memory-image small,.nfc-screen .nfc-memory-image em { color:#555; }
-.nfc-screen .nfc-memory-image small { border-radius:2px; background:#ffffffd9; }
-.nfc-screen .nfc-memory-caption span,.nfc-screen .nfc-memory-caption small { color:#696c70; }
-.nfc-screen .nfc-memory-caption strong { color:#303338; font-family:inherit; font-size:18px; letter-spacing:normal; }
-.nfc-screen .nfc-memory-stamp { border:1px solid #aaa; border-radius:50%; color:#696c70; font-family:inherit; transform:none; }
-.nfc-screen .nfc-page-turn button { border:1px solid #c9c9c9; border-radius:4px; background:#fff; color:#555; }
-.nfc-screen .nfc-page-turn span { color:#303338; }
-.nfc-screen .nfc-card-dots button.active { background:#696c70; }
-.nfc-screen .nfc-detail-title h1 { font-size:22px; }
-.nfc-screen .nfc-immersive-story { color:#fff; }
 .mini-header { flex: 0 0 54px; display: grid; grid-template-columns: 80px 1fr 80px; align-items: center; padding: 0 12px; background: #fff; border-bottom: 1px solid var(--mini-line); }
 .mini-header strong { text-align: center; font-size: 16px; line-height: 22px; font-weight: 600; }
 .mini-back { width: 44px; height: 44px; border: 0; background: transparent; color: var(--mini-ink); font-size: 30px !important; line-height: 1; text-align: left; }

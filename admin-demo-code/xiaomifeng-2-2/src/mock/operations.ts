@@ -95,3 +95,49 @@ const recentPendingAlerts: OpsAlert[] = [
   },
 ];
 initialOperationsStore.alerts = [...initialOperationsStore.alerts, ...recentPendingAlerts];
+
+// 本地事件演示：按首次发生日期、设备和告警消息聚合未关闭记录。
+export function receiveMockAlert(alerts: OpsAlert[], event: OpsAlert): { alerts: OpsAlert[]; notify: boolean } {
+  const existing = event.name && event.deviceId ? alerts.find(a => a.status !== '已关闭' && a.deviceId === event.deviceId && a.name === event.name && a.firstAt.slice(0, 10) === event.firstAt.slice(0, 10)) : undefined;
+  if (!existing) return { alerts: [{ ...event, occurrences: [event.firstAt] }, ...alerts], notify: true };
+  return { alerts: alerts.map(a => a.id === existing.id ? { ...a, latestAt: event.firstAt > a.latestAt ? event.firstAt : a.latestAt, occurrences: [...(a.occurrences || [a.firstAt]), event.firstAt] } : a), notify: false };
+}
+const aggregationTime = dayjs();
+const aggregationSample: OpsAlert = { ...recentPendingAlerts[0], id: 'WB-AGGREGATE-DEMO-001', errorCode: 'NET-DEMO-AGGREGATE', name: '机场网络延迟', firstAt: aggregationTime.subtract(8, 'minute').format('YYYY-MM-DD HH:mm:ss'), latestAt: aggregationTime.subtract(8, 'minute').format('YYYY-MM-DD HH:mm:ss'), notification: '已发送给陈立', timeline: [{ at: aggregationTime.subtract(8, 'minute').format('YYYY-MM-DD HH:mm:ss'), actor: '系统', action: '首次发现异常' }] };
+const firstReport = receiveMockAlert(initialOperationsStore.alerts, aggregationSample);
+const secondReport = receiveMockAlert(firstReport.alerts, { ...aggregationSample, firstAt: aggregationTime.subtract(2, 'minute').format('YYYY-MM-DD HH:mm:ss') });
+initialOperationsStore.alerts = secondReport.alerts;
+
+// 新增样例使用稳定 ID，已有本地处理状态在初始化时保留。
+const pendingExamples = [
+  { id: 'PENDING-DEMO-101', deviceId: 'AP-001', name: '机场舱门关闭超时', faultType: '舱门异常', errorCode: 'DOOR-DEMO-01', level: '严重' as const, assigned: '陈立', minutes: 18 },
+  { id: 'PENDING-DEMO-102', deviceId: 'DR-101', name: '无人机电池电量偏低', faultType: '电池异常', errorCode: 'BAT-DEMO-02', level: '一般' as const, assigned: '王珊', minutes: 9 },
+  { id: 'PENDING-DEMO-103', deviceId: 'AP-003', name: '机场网络连接中断', faultType: '网络异常', errorCode: 'NET-DEMO-03', level: '严重' as const, assigned: '赵启明', minutes: 32 },
+  { id: 'PENDING-DEMO-104', deviceId: 'DR-104', name: '无人机定位信号偏弱', faultType: '定位异常', errorCode: 'GPS-DEMO-04', level: '一般' as const, assigned: '', minutes: 5 },
+  { id: 'PENDING-DEMO-105', deviceId: 'AP-004', name: '机场环境数据上报延迟', faultType: '数据异常', errorCode: 'DATA-DEMO-05', level: '提示' as const, assigned: '赵启明', minutes: 3 },
+];
+initialOperationsStore.alerts.push(...pendingExamples.map(sample => {
+  const device = initialOperationsStore.devices.find(item => item.id === sample.deviceId)!;
+  const airport = device.type === '机场' ? device.name : initialOperationsStore.devices.find(item => item.id === device.airportId)?.name || '—';
+  const at = dayjs().subtract(sample.minutes, 'minute').format('YYYY-MM-DD HH:mm:ss');
+  return { id: sample.id, name: sample.name, level: sample.level, status: '待处理' as const, scenic: device.scenic, airport, device: device.name, deviceId: device.id, faultType: sample.faultType, errorCode: sample.errorCode, firstAt: at, latestAt: at, occurrences: [at], description: sample.name + '，请检查设备状态。', assigned: sample.assigned, notification: sample.assigned ? `已发送给${sample.assigned}` : '待发送', timeline: [{ at, actor: '系统', action: '发现异常并生成告警' }] };
+}));
+
+// 租户仅作为指定告警的本地演示数据，不从设备或拍摄点推断归属。
+const alertTenantSamples: Record<string, string> = {
+  'CSV-AL-1': '云栖影像',
+  'CSV-AL-2': '云栖影像',
+  'CSV-AL-3': '海岛旅拍',
+  'PENDING-DEMO-101': '云栖影像',
+  'PENDING-DEMO-102': '星河文旅',
+  'PENDING-DEMO-103': '海岛旅拍',
+};
+initialOperationsStore.alerts = initialOperationsStore.alerts.map(alert => alertTenantSamples[alert.id] ? { ...alert, tenantName: alertTenantSamples[alert.id] } : alert);
+
+// 指定告警消息的推荐方案，独立于用户创建和维护的方案。
+export const recommendationSolutionSamples: OperationsStore['solutions'] = [
+  { id: 'SOL-RECOMMEND-101', name: '机场舱门关闭超时检查', faultType: '设备硬件', deviceType: '机场', model: '', errorCode: '', phenomenon: '机场舱门关闭超时，未收到关闭状态反馈。', causes: '舱门受阻、传感器或连接异常。', steps: ['确认无人机已安全降落且机场周边无人员。', '检查舱门附近是否存在障碍物。', '检查舱门状态及传感器连接，必要时联系现场人员。'], notes: '', status: '已启用', updatedAt: '2026-11-09 10:00:00', version: 'V1.0', updatedBy: '系统管理员', alertTypes: ['code:DOOR-DEMO-01'] },
+  { id: 'SOL-RECOMMEND-102', name: '无人机低电量检查', faultType: '电池与供电', deviceType: '无人机', model: '', errorCode: '', phenomenon: '无人机电池电量偏低。', causes: '电池剩余电量不足或电量上报异常。', steps: ['确认无人机飞行状态和剩余电量。', '如仍在飞行，联系现场人员确认安全返航与降落。', '检查电池状态，按现场操作规范更换或充电。'], notes: '', status: '已启用', updatedAt: '2026-11-09 10:00:00', version: 'V1.0', updatedBy: '系统管理员', alertTypes: ['code:BAT-DEMO-02'] },
+  { id: 'SOL-RECOMMEND-103', name: '机场网络中断排查', faultType: '网络与通信', deviceType: '机场', model: '', errorCode: '', phenomenon: '机场网络连接中断，设备数据未正常上报。', causes: '现场网络、电源或连接链路异常。', steps: ['核对机场供电及网络设备状态。', '检查网络连接和设备心跳。', '恢复后确认数据正常上报；仍未恢复时联系现场人员。'], notes: '', status: '已启用', updatedAt: '2026-11-09 10:00:00', version: 'V1.0', updatedBy: '系统管理员', alertTypes: ['code:NET-DEMO-03'] },
+];
+initialOperationsStore.solutions.push(...recommendationSolutionSamples);

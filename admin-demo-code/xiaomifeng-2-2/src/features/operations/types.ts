@@ -9,9 +9,9 @@ export type OpsDevice = {
   x: number; y: number;
 };
 export type OpsAlert = {
-  id: string; name: string; level: AlertLevel; status: AlertState; scenic: string; airport: string; device: string;
+  id: string; name: string; level: AlertLevel; status: AlertState; tenantName?: string; scenic: string; airport: string; device: string;
   deviceId: string; faultType: string; errorCode?: string; firstAt: string; latestAt: string; description: string;
-  assigned: string; recoveredAt?: string; closedAt?: string; closeMode?: 'auto' | 'manual'; responseAt?: string; workOrderId?: string; notification: string; timeline: Array<{ at: string; actor: string; action: string }>;
+  occurrences?: string[]; assigned: string; recoveredAt?: string; closedAt?: string; closeMode?: 'auto' | 'manual'; responseAt?: string; workOrderId?: string; notification: string; timeline: Array<{ at: string; actor: string; action: string }>;
 };
 export type OpsSchedule = { id: string; date: string; shift: string; start: string; end: string; scope: string; person: string; personId?: string; feishu: string; phone: string };
 export type OpsPerson = {
@@ -28,6 +28,6 @@ export type OpsWorkOrder = {
 export type OpsSolution = {
   id: string; name: string; faultType: string; deviceType: string; model: string; errorCode: string;
   phenomenon: string; causes: string; steps: string[]; notes: string; status: '已启用' | '已停用'; updatedAt: string;
-  version?: string; updatedBy?: string; attachments?: string[]; keywords?: string[]; usageCount?: number; successRate?: number;
+  version?: string; updatedBy?: string; attachments?: string[]; keywords?: string[]; alertTypes?: string[]; usageCount?: number; successRate?: number;
 };
 export type OperationsStore = { devices: OpsDevice[]; alerts: OpsAlert[]; schedules: OpsSchedule[]; workOrders: OpsWorkOrder[]; solutions: OpsSolution[]; people: OpsPerson[] };
