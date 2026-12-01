@@ -1,10 +1,8 @@
 import {
-  AppstoreOutlined,
   CameraOutlined,
   MobileOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
-  ProfileOutlined,
   ToolOutlined,
   UserOutlined,
 } from '@ant-design/icons';
@@ -71,9 +69,6 @@ export default function App() {
           openKeys={collapsed ? [] : openKeys}
           onOpenChange={setOpenKeys}
           items={[
-            { key: 'business', icon: <AppstoreOutlined />, label: '运营中心', children: [{ key: '/business/themes', label: '主题管理' }] },
-            { key: 'order-management', icon: <ProfileOutlined />, label: '订单管理', children: [{ key: '/order-management/list', label: '订单列表' }] },
-            { key: 'settlement-management', icon: <ProfileOutlined />, label: '结算管理', children: [{ key: '/settlement', label: '结算中心' }, { key: '/settlement/reconciliation', label: '景区月度对账' }] },
             {
               key: 'operations',
               icon: <ToolOutlined />,
@@ -86,8 +81,6 @@ export default function App() {
               ],
             },
             { key: 'user-mini', icon: <MobileOutlined />, label: '用户端小程序', children: [
-              { key: '/ticket-mini', label: '景区套票' },
-              { key: '/mini-orders', label: '我的订单' },
               { key: '/nfc-collection', label: 'NFC碰一碰' },
             ] },
           ]}

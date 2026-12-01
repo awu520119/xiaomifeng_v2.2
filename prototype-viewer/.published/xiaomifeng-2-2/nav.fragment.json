@@ -71,19 +71,6 @@
               "children": []
             },
             {
-              "id": "xiaomifeng-2-2--schedule-batch",
-              "title": "批量排班",
-              "order": 4,
-              "templateType": "drawer",
-              "routeHash": "#/ops/schedule?view=batch",
-              "ready": {
-                "selector": ".ant-drawer-section"
-              },
-              "htmlPath": ".published/xiaomifeng-2-2/pages/schedule-batch.html",
-              "mdPath": ".published/xiaomifeng-2-2/desc/批量排班PRD-20261103.md",
-              "children": []
-            },
-            {
               "id": "xiaomifeng-2-2--schedule-people",
               "title": "运维人员",
               "order": 2,
@@ -107,6 +94,19 @@
               },
               "htmlPath": ".published/xiaomifeng-2-2/pages/schedule-shifts.html",
               "mdPath": ".published/xiaomifeng-2-2/desc/班次设置PRD-20261103.md",
+              "children": []
+            },
+            {
+              "id": "xiaomifeng-2-2--schedule-batch",
+              "title": "批量排班",
+              "order": 4,
+              "templateType": "drawer",
+              "routeHash": "#/ops/schedule?view=batch",
+              "ready": {
+                "selector": ".ant-drawer-section"
+              },
+              "htmlPath": ".published/xiaomifeng-2-2/pages/schedule-batch.html",
+              "mdPath": ".published/xiaomifeng-2-2/desc/批量排班PRD-20261103.md",
               "children": []
             },
             {
@@ -212,191 +212,14 @@
       ]
     },
     {
-      "id": "xiaomifeng-2-2--business",
-      "title": "运营中心",
+      "id": "xiaomifeng-2-2--user-mini",
+      "title": "用户端小程序",
       "order": 2,
       "children": [
         {
-          "id": "xiaomifeng-2-2--business-themes",
-          "title": "主题管理",
-          "order": 1,
-          "children": [
-            {
-              "id": "xiaomifeng-2-2--theme-create",
-              "title": "创建套票主题",
-              "order": 1,
-              "templateType": "drawer",
-              "routeHash": "#/business/themes?view=create",
-              "ready": {
-                "selector": ".ant-drawer-section"
-              },
-              "htmlPath": ".published/xiaomifeng-2-2/pages/theme-create.html",
-              "mdPath": ".published/xiaomifeng-2-2/desc/创建套票主题PRD-20261103.md",
-              "children": []
-            },
-            {
-              "id": "xiaomifeng-2-2--orders",
-              "title": "套票订单列表与详情",
-              "order": 2,
-              "templateType": "screen",
-              "routeHash": "#/order-management/list",
-              "ready": {
-                "selector": ".app-content"
-              },
-              "htmlPath": ".published/xiaomifeng-2-2/pages/orders.html",
-              "mdPath": ".published/xiaomifeng-2-2/desc/套票订单列表与详情PRD-20261103.md",
-              "children": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "xiaomifeng-2-2--user-mini",
-      "title": "用户端小程序",
-      "order": 3,
-      "children": [
-        {
-          "id": "xiaomifeng-2-2--mini-order-detail-group",
-          "title": "小程序套票订单详情",
-          "order": 25,
-          "children": [
-            {
-              "id": "xiaomifeng-2-2--mini-order-waiting",
-              "title": "待使用",
-              "order": 1,
-              "templateType": "screen",
-              "routeHash": "#/mini-orders?view=review-waiting",
-              "ready": {
-                "selector": ".mol-package-detail"
-              },
-              "htmlPath": ".published/xiaomifeng-2-2/pages/mini-order-waiting.html",
-              "mdPath": ".published/xiaomifeng-2-2/desc/小程序套票订单详情（待使用）PRD-20261110.md",
-              "children": []
-            },
-            {
-              "id": "xiaomifeng-2-2--mini-order-partial",
-              "title": "部分完成",
-              "order": 2,
-              "templateType": "screen",
-              "routeHash": "#/mini-orders?view=review-partial",
-              "ready": {
-                "selector": ".mol-package-detail"
-              },
-              "htmlPath": ".published/xiaomifeng-2-2/pages/mini-order-partial.html",
-              "mdPath": ".published/xiaomifeng-2-2/desc/小程序套票订单详情（部分完成）PRD-20261110.md",
-              "children": []
-            },
-            {
-              "id": "xiaomifeng-2-2--mini-order-shoot-failed",
-              "title": "部分拍摄失败",
-              "order": 3,
-              "templateType": "screen",
-              "routeHash": "#/mini-orders?view=review-shoot-failed",
-              "ready": {
-                "selector": ".mol-package-detail"
-              },
-              "htmlPath": ".published/xiaomifeng-2-2/pages/mini-order-shoot-failed.html",
-              "mdPath": ".published/xiaomifeng-2-2/desc/小程序套票订单详情（部分拍摄失败）PRD-20261110.md",
-              "children": []
-            },
-            {
-              "id": "xiaomifeng-2-2--mini-order-combined-failed",
-              "title": "总成片剪辑失败",
-              "order": 4,
-              "templateType": "screen",
-              "routeHash": "#/mini-orders?view=review-combined-failed",
-              "ready": {
-                "selector": ".mol-package-detail"
-              },
-              "htmlPath": ".published/xiaomifeng-2-2/pages/mini-order-combined-failed.html",
-              "mdPath": ".published/xiaomifeng-2-2/desc/小程序套票订单详情（总成片剪辑失败）PRD-20261110.md",
-              "children": []
-            },
-            {
-              "id": "xiaomifeng-2-2--mini-order-completed",
-              "title": "已完成",
-              "order": 5,
-              "templateType": "screen",
-              "routeHash": "#/mini-orders?view=review-completed",
-              "ready": {
-                "selector": ".mol-package-detail"
-              },
-              "htmlPath": ".published/xiaomifeng-2-2/pages/mini-order-completed.html",
-              "mdPath": ".published/xiaomifeng-2-2/desc/小程序套票订单详情（已完成）PRD-20261110.md",
-              "children": []
-            },
-            {
-              "id": "xiaomifeng-2-2--mini-order-refund",
-              "title": "退款中 / 已退款",
-              "order": 6,
-              "templateType": "screen",
-              "routeHash": "#/mini-orders?view=review-refund",
-              "ready": {
-                "selector": ".mol-package-detail"
-              },
-              "htmlPath": ".published/xiaomifeng-2-2/pages/mini-order-refund.html",
-              "mdPath": ".published/xiaomifeng-2-2/desc/小程序套票订单详情（退款中与已退款）PRD-20261110.md",
-              "children": []
-            }
-          ]
-        },
-        {
-          "id": "xiaomifeng-2-2--ticket-mini",
-          "title": "小程序景区详情",
-          "order": 20,
-          "templateType": "screen",
-          "routeHash": "#/ticket-mini?view=scenic-readonly",
-          "ready": {
-            "selector": ".scenic-screen"
-          },
-          "htmlPath": ".published/xiaomifeng-2-2/pages/ticket-mini.html",
-          "mdPath": ".published/xiaomifeng-2-2/desc/小程序景区详情PRD-20261104.md",
-          "children": []
-        },
-        {
-          "id": "xiaomifeng-2-2--ticket-suite-detail",
-          "title": "小程序套票主题详情",
-          "order": 21,
-          "templateType": "screen",
-          "routeHash": "#/ticket-mini?view=suite-readonly",
-          "ready": {
-            "selector": ".suite-detail-screen"
-          },
-          "htmlPath": ".published/xiaomifeng-2-2/pages/ticket-suite-detail.html",
-          "mdPath": ".published/xiaomifeng-2-2/desc/小程序套票主题详情PRD-20261104.md",
-          "children": []
-        },
-        {
-          "id": "xiaomifeng-2-2--mini-orders",
-          "title": "小程序套票订单列表",
-          "order": 24,
-          "templateType": "screen",
-          "routeHash": "#/mini-orders",
-          "ready": {
-            "selector": ".mol-screen"
-          },
-          "htmlPath": ".published/xiaomifeng-2-2/pages/mini-orders.html",
-          "mdPath": ".published/xiaomifeng-2-2/desc/小程序套票订单列表PRD-20261104.md",
-          "children": []
-        },
-        {
-          "id": "xiaomifeng-2-2--mini-work",
-          "title": "小程序套票成片",
-          "order": 26,
-          "templateType": "screen",
-          "routeHash": "#/mini-orders?view=work",
-          "ready": {
-            "selector": ".mol-screen"
-          },
-          "htmlPath": ".published/xiaomifeng-2-2/pages/mini-work.html",
-          "mdPath": ".published/xiaomifeng-2-2/desc/小程序套票成片PRD-20261104.md",
-          "children": []
-        },
-        {
           "id": "xiaomifeng-2-2--nfc-entry",
           "title": "NFC碰一碰入口与状态分流",
-          "order": 27,
+          "order": 1,
           "templateType": "screen",
           "routeHash": "#/nfc-collection",
           "ready": {
