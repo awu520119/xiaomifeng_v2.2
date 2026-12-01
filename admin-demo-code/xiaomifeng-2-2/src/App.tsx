@@ -5,7 +5,6 @@ import {
   MenuFoldOutlined,
   MenuUnfoldOutlined,
   ProfileOutlined,
-  ToolOutlined,
   UserOutlined,
 } from '@ant-design/icons';
 import { Avatar, Button, Layout, Menu, Space, Typography } from 'antd';
@@ -43,11 +42,11 @@ export default function App() {
   });
   useEffect(() => { try { localStorage.setItem('xiaomifeng-operations-demo-v1', JSON.stringify({ ...operationsStore, alertContentVersion: 3, peopleSampleVersion: 1, solutionAttachmentSampleVersion: 1, recommendationSampleVersion: 1 })); } catch { /* 当前会话仍可继续演示 */ } }, [operationsStore]);
   const [collapsed, setCollapsed] = useState(false);
-  const [openKeys, setOpenKeys] = useState<string[]>(() => [window.location.hash.startsWith('#/business/') ? 'business' : window.location.hash.startsWith('#/order-management/') ? 'order-management' : window.location.hash.startsWith('#/settlement') ? 'settlement-management' : window.location.hash.includes('mini-orders') || window.location.hash.includes('ticket-mini') || window.location.hash.includes('nfc-collection') ? 'user-mini' : 'operations']);
+  const [openKeys, setOpenKeys] = useState<string[]>(() => [window.location.hash.startsWith('#/business/') ? 'business' : window.location.hash.startsWith('#/order-management/') ? 'order-management' : window.location.hash.startsWith('#/settlement') ? 'settlement-management' : window.location.hash.includes('mini-orders') || window.location.hash.includes('ticket-mini') ? 'user-mini' : 'business']);
   const location = useLocation();
   const navigate = useNavigate();
 
-  const selectedKey = location.pathname.startsWith('/settlement/reconciliation') ? '/settlement/reconciliation' : location.pathname.startsWith('/settlement') ? '/settlement' : (location.pathname.startsWith('/ops/') || location.pathname.startsWith('/business/') || location.pathname.startsWith('/order-management/') || location.pathname.startsWith('/mini-orders') || location.pathname.startsWith('/ticket-mini') || location.pathname.startsWith('/nfc-collection') ? location.pathname : '/ops/dashboard');
+  const selectedKey = location.pathname.startsWith('/settlement/reconciliation') ? '/settlement/reconciliation' : location.pathname.startsWith('/settlement') ? '/settlement' : (location.pathname.startsWith('/ops/') || location.pathname.startsWith('/business/') || location.pathname.startsWith('/order-management/') || location.pathname.startsWith('/mini-orders') || location.pathname.startsWith('/ticket-mini') || location.pathname.startsWith('/nfc-collection') ? location.pathname : '/business/themes');
   const pageTitles: Record<string, string> = { '/mini-orders': '我的订单', '/ticket-mini': '景区套票小程序端', '/nfc-collection': 'NFC碰一碰', '/business/themes': '主题管理', '/order-management/list': '订单列表', '/settlement': '结算中心', '/settlement/reconciliation': '景区月度对账', '/ops/dashboard': '运维工作台', '/ops/alerts': '告警中心', '/ops/schedule': '值班排班', '/ops/solutions': '处置方案库' };
   const pageTitle = pageTitles[location.pathname] || pageTitles[selectedKey];
 
@@ -74,21 +73,9 @@ export default function App() {
             { key: 'business', icon: <AppstoreOutlined />, label: '运营中心', children: [{ key: '/business/themes', label: '主题管理' }] },
             { key: 'order-management', icon: <ProfileOutlined />, label: '订单管理', children: [{ key: '/order-management/list', label: '订单列表' }] },
             { key: 'settlement-management', icon: <ProfileOutlined />, label: '结算管理', children: [{ key: '/settlement', label: '结算中心' }, { key: '/settlement/reconciliation', label: '景区月度对账' }] },
-            {
-              key: 'operations',
-              icon: <ToolOutlined />,
-              label: '运维管理',
-              children: [
-                { key: '/ops/dashboard', label: '运维工作台' },
-                { key: '/ops/alerts', label: '告警中心' },
-                { key: '/ops/schedule', label: '值班排班' },
-                { key: '/ops/solutions', label: '处置方案库' },
-              ],
-            },
             { key: 'user-mini', icon: <MobileOutlined />, label: '用户端小程序', children: [
               { key: '/ticket-mini', label: '景区套票' },
               { key: '/mini-orders', label: '我的订单' },
-              { key: '/nfc-collection', label: 'NFC碰一碰' },
             ] },
           ]}
           onClick={({ key }) => navigate(key)}
@@ -128,7 +115,7 @@ export default function App() {
             <Route path="/ops/alerts" element={<AlertCenter store={operationsStore} setStore={setOperationsStore} />} />
             <Route path="/ops/schedule" element={<DutySchedule store={operationsStore} setStore={setOperationsStore} />} />
             <Route path="/ops/solutions" element={<SolutionLibrary store={operationsStore} setStore={setOperationsStore} />} />
-            <Route path="*" element={<Navigate to="/ops/dashboard" replace />} />
+            <Route path="*" element={<Navigate to="/business/themes" replace />} />
           </Routes>
         </Content>
       </Layout>

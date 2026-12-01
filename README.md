@@ -1,10 +1,12 @@
-# xiaomifeng-v2.2
+# xiaomifeng-v2.2.1
+
+本目录是从 `v2.2.0` 基线创建的独立 2.2.1 迭代工作区；2.2 保持不变。迭代范围、发布步骤与日常维护方法见 [2.2.1 迭代操作指南](admin-demo-code/xiaomifeng-2-2/docs/2.2.1迭代操作指南.md)。
 
 ## 后台原型
 
 源码位于 `admin-demo-code/xiaomifeng-2-2/`。设计配置 `design/system.json` 使用版本 3，公共主题由 `src/design/system.tsx` 映射；`npm run export:html` 校验配置、构建并生成 `dist/admin-share.html`。工具版本为 5。
 
-`prototype-pages.json` 登记当前主题管理和运维管理页面及说明。业务源码和 PRD 继续在后台项目维护；发布后运行 `npm run export:html` 可重新生成独立分享文件。
+`prototype-pages.json` 是 2.2.1 的唯一原型发布清单，只登记结算管理、主题管理、订单列表、景区套票与我的订单的完整评审链路。业务源码和 PRD 继续在后台项目维护；运行 `npm run export:html` 可重新生成独立分享文件。
 
 ## 原型查看器
 
